@@ -1,0 +1,223 @@
+
+      :root {
+        --bg:           #141312;
+        --surface:      #1b1a18;
+        --surface-2:    #201f1d;
+        --border:       oklch(from #cdccca l c h / 0.08);
+        --border-focus: oklch(from #4f98a3 l c h / 0.80);
+        --text:         #cdccca;
+        --text-muted:   #797876;
+        --primary:      #4f98a3;
+        --primary-dark: #1a626b;
+        --shadow-card:  0 2px 8px oklch(0 0 0 / 0.28), 0 12px 32px oklch(0 0 0 / 0.18);
+        /* kept for legacy references */
+        --muted:        #797876;
+      }
+
+      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+      html, body {
+        height: 100%;
+        background-color: var(--bg);
+        color: var(--text);
+        font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      /* ── Layout ── */
+      .auth-wrap {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem;
+      }
+
+      /* ── Card ── */
+      .auth-card {
+        width: 100%;
+        max-width: 420px;
+        background: var(--surface);
+        border-radius: 14px;
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow-card);
+        padding: 2.25rem 2rem 2rem;
+      }
+
+      /* ── Brand ── */
+      .brand-row {
+        display: flex;
+        gap: 0.85rem;
+        align-items: center;
+        margin-bottom: 1.5rem;
+        padding-bottom: 1.5rem;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .brand-logo {
+        flex-shrink: 0;
+        width: 52px;
+        height: 52px;
+        border-radius: 12px;
+        background: var(--surface-2);
+        border: 1px solid oklch(from #4f98a3 l c h / 0.20);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .brand-title {
+        font-size: 0.95rem;
+        font-weight: 700;
+        line-height: 1.2;
+        color: var(--text);
+        letter-spacing: -0.01em;
+      }
+
+      .brand-title span {
+        color: var(--primary);
+        font-weight: 800;
+      }
+
+      .brand-sub {
+        font-size: 0.78rem;
+        color: var(--text-muted);
+        margin-top: 0.2rem;
+        line-height: 1.4;
+      }
+
+      /* ── Form heading ── */
+      .form-heading {
+        font-size: 1.15rem;
+        font-weight: 700;
+        color: var(--text);
+        letter-spacing: -0.02em;
+        margin-bottom: 1.25rem;
+      }
+
+      /* ── Inputs Bootstrap override ── */
+      .form-signin .form-floating {
+        margin-bottom: 0.75rem;
+      }
+
+      .form-control {
+        border-radius: 8px;
+        background: var(--surface-2) !important;
+        border: 1px solid var(--border) !important;
+        color: var(--text) !important;
+        transition: border-color 180ms ease, box-shadow 180ms ease;
+        font-size: 0.9rem;
+      }
+
+      .form-floating > label {
+        color: var(--text-muted);
+        font-size: 0.88rem;
+      }
+
+      .form-control:focus {
+        border-color: var(--border-focus) !important;
+        box-shadow: 0 0 0 3px oklch(from #4f98a3 l c h / 0.12) !important;
+        outline: none;
+      }
+
+      .form-control::placeholder { color: transparent; }
+
+      .invalid-feedback {
+        font-size: 0.78rem;
+        color: #e07c7c;
+      }
+
+      /* ── Remember / forgot row ── */
+      .form-check-label {
+        color: var(--text-muted);
+        font-size: 0.85rem;
+      }
+
+      .form-check-input:checked {
+        background-color: var(--primary);
+        border-color: var(--primary);
+      }
+
+      .forgot-link {
+        color: var(--text-muted);
+        font-size: 0.85rem;
+        text-decoration: none;
+        transition: color 150ms ease;
+      }
+
+      .forgot-link:hover { color: var(--primary); }
+
+      /* ── Primary button ── */
+      .btn-primary {
+        border-radius: 8px;
+        padding: 0.75rem;
+        font-weight: 600;
+        font-size: 0.9rem;
+        background: var(--primary) !important;
+        border: none !important;
+        color: #0b1e20 !important;
+        letter-spacing: 0.01em;
+        transition: background 180ms ease, transform 120ms ease, box-shadow 180ms ease;
+      }
+
+      .btn-primary:hover {
+        background: #3d8490 !important;
+        transform: translateY(-1px);
+        box-shadow: 0 4px 16px oklch(from #4f98a3 l c h / 0.22);
+      }
+
+      .btn-primary:active {
+        transform: translateY(0);
+        box-shadow: none;
+      }
+
+      /* ── Divider ── */
+      .auth-divider {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        margin: 1.25rem 0;
+        color: var(--text-muted);
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+
+      .auth-divider::before,
+      .auth-divider::after {
+        content: '';
+        flex: 1;
+        height: 1px;
+        background: var(--border);
+      }
+
+      /* ── Register link ── */
+      .register-row {
+        text-align: center;
+        font-size: 0.85rem;
+        color: var(--text-muted);
+        margin-top: 1rem;
+      }
+
+      .register-row a {
+        color: var(--primary);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        font-weight: 500;
+      }
+
+      /* ── Footer ── */
+      .footer-small {
+        font-size: 0.73rem;
+        color: var(--text-muted);
+        text-align: center;
+        margin-top: 1.5rem;
+        opacity: 0.6;
+      }
+
+      /* ── Responsive ── */
+      @media (max-width: 420px) {
+        .auth-card  { padding: 1.5rem 1.25rem; border-radius: 10px; }
+        .brand-logo { width: 44px; height: 44px; }
+      }
+  
